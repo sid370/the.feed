@@ -127,9 +127,15 @@ which speaks HTTP — so no TCP sockets and no Hyperdrive.
 npx opennextjs-cloudflare build && npx wrangler deploy
 ```
 
-**Next had to be upgraded to run this.** OpenNext requires `next >= 15.5.21` and the project
-was on 15.1.0, so `npm i @opennextjs/cloudflare` fails to resolve rather than installing.
-Next is now `^15.5.23`; do not paper over that peer range with `--legacy-peer-deps`.
+**Keep the release dependencies current together.** The locked release uses Next.js 15.5.29,
+OpenNext Cloudflare 1.20.19, and Wrangler 4.169.1. The older adapter had a stale Next.js support
+cutoff; upgrading the adapter avoids bypassing its support check. Do not use
+`--legacy-peer-deps` or the unsupported-version override to force a release.
+
+Next.js still pins an older PostCSS, so `web/package.json` overrides only Next's PostCSS
+dependency to 8.5.34. This includes the source-map traversal fixes; remove the override when
+Next's own dependency is patched. After dependency changes, run the OpenNext build,
+`scripts/check_no_baked_env.mjs`, and browser checks before deploying.
 
 Each FastAPI read endpoint becomes a route handler holding the same SQL — the feed, thread,
 likes and heat queries are the interesting part of this project and they are already written.
