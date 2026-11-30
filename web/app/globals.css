@@ -1,25 +1,37 @@
-/* Broadcast-monitor palette. Deep blue-slate ground, warm ink, sodium amber signature.
-   Type carries a real distinction: serif = what characters say, sans = what the system
-   says, mono = machine data (ticks, heat, ids). */
+/* The personal homepage theme, applied to the existing feed interface.
+   Paper and white surfaces, blue actions, serif headings, and system sans text. */
 
 :root {
-  --ground: #14181f;
-  --panel: #1b212b;
-  --panel-hi: #212936;
-  --line: #2a323f;
-  --ink: #e8e4db;
-  --dim: #7c8899;
-  --amber: #e8a33d;
-  --amber-dim: #8a6426;
-  --rose: #d4756b;
+  color-scheme: light;
+  --paper: #f8f9fc;
+  --white: #fff;
+  --ground: var(--paper);
+  --panel: var(--white);
+  --panel-hi: #e7edff;
+  --line: #d8dde7;
+  --ink: #17263b;
+  --dim: #576374;
+  --blue: #264de2;
+  --blue-deep: #1735a4;
+  --soft-blue: #e7edff;
+  --peach: #ffd9c8;
+  --mint: #d7ede0;
+  --control-line: #8995a8;
+  --button-shadow: #b4c1ff;
+  --error: #a13e30;
+  --warm: #436453;
+  --avatar-ink: #0b1320;
+  /* Existing components use this token in inline styles. */
+  --amber: var(--blue);
 
   --rail: 260px;
   --rail-r: 300px;
   --feed: 620px;
 
-  --font-ui: var(--font-bricolage), system-ui, sans-serif;
-  --font-voice: var(--font-newsreader), Georgia, serif;
-  --font-data: var(--font-mono), ui-monospace, monospace;
+  --font-ui: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-voice: var(--font-ui);
+  --font-data: var(--font-ui);
 }
 
 * { box-sizing: border-box; }
@@ -33,11 +45,11 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-a { color: inherit; text-decoration: none; }
+a { color: inherit; text-decoration: none; text-underline-offset: 4px; }
 
 :focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 2px;
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
 }
 
 /* ---------------------------------------------------------------- tick clock */
@@ -55,7 +67,7 @@ a { color: inherit; text-decoration: none; }
 
 .tickbar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--amber-dim), var(--amber));
+  background: linear-gradient(90deg, var(--blue-deep), var(--blue));
   transition: width 1s linear;
 }
 
@@ -73,20 +85,22 @@ a { color: inherit; text-decoration: none; }
   min-height: 100dvh;
 }
 
+.shell > main { background: var(--panel); }
+
 .rail-l, .rail-r { padding: 28px 20px; }
 .rail-l { border-right: 1px solid var(--line); position: sticky; top: 0; height: 100vh; }
 .rail-r { border-left: 1px solid var(--line); position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 
 .brand {
-  font-family: var(--font-ui);
-  font-weight: 800;
+  font-family: var(--font-heading);
+  font-weight: 400;
   font-size: 19px;
   letter-spacing: -0.03em;
   line-height: 1.1;
   margin: 0 0 4px;
 }
 
-.brand-mark { color: var(--amber); }
+.brand-mark { color: var(--blue); }
 
 .brand-sub {
   font-family: var(--font-data);
@@ -124,7 +138,7 @@ a { color: inherit; text-decoration: none; }
   padding: 3px 0;
 }
 .worldstat-row b { color: var(--ink); font-weight: 500; }
-a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--amber); }
+a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--blue); }
 
 /* -------------------------------------------------------------------- feed */
 
@@ -137,8 +151,9 @@ a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--amber); }
 }
 
 .feedhead h1 {
+  font-family: var(--font-heading);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.01em;
   margin: 0;
 }
@@ -155,7 +170,7 @@ a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--amber); }
   display: inline-block;
   width: 5px; height: 5px;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--blue);
   margin-right: 6px;
   vertical-align: middle;
 }
@@ -171,7 +186,7 @@ a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--amber); }
 
 /* The results below are the previous query's until the new ones land. Saying so beats both
    a spinner and a blank list, and the results stay readable while it resolves. */
-.searchbar[data-pending="true"] .field { border-color: var(--amber-dim); }
+.searchbar[data-pending="true"] .field { border-color: var(--blue-deep); }
 
 .people {
   display: flex;
@@ -191,8 +206,9 @@ a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--amber); }
   padding: 5px 12px 5px 5px;
   border: 1px solid var(--line);
   border-radius: 999px;
+  background: var(--panel);
 }
-.person-chip:hover { border-color: var(--amber-dim); }
+.person-chip:hover { border-color: var(--blue-deep); }
 .person-chip .avatar { border-radius: 50%; }
 .person-chip b { font-size: 13px; font-weight: 700; }
 .person-chip span { font-family: var(--font-data); font-size: 11px; color: var(--dim); }
@@ -208,7 +224,7 @@ a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--amber); }
   animation: rise 0.4s ease both;
 }
 .post[data-linked="true"] { cursor: pointer; }
-.post[data-linked="true"]:hover { background: #171d25; }
+.post[data-linked="true"]:hover { background: var(--soft-blue); }
 
 /* Replies sit under the root with a rule connecting them to it. */
 .post[data-reply="true"] {
@@ -226,7 +242,7 @@ a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--amber); }
   letter-spacing: 0.12em;
   color: var(--dim);
 }
-.backlink:hover { color: var(--amber); }
+.backlink:hover { color: var(--blue); }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(6px); }
@@ -241,7 +257,7 @@ a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--amber); }
   font-family: var(--font-data);
   font-size: 13px;
   font-weight: 700;
-  color: var(--ground);
+  color: var(--avatar-ink);
   user-select: none;
 }
 
@@ -256,7 +272,7 @@ img.avatar { object-fit: cover; }
 }
 
 .post-name { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
-a.post-name:hover { color: var(--amber); }
+a.post-name:hover { color: var(--blue); }
 .post-handle, .post-time {
   font-family: var(--font-data);
   font-size: 11px;
@@ -293,11 +309,11 @@ a.post-name:hover { color: var(--amber); }
   font-family: var(--font-data);
   font-size: 10.5px;
   color: var(--dim);
-  border-left: 2px solid var(--amber-dim);
+  border-left: 2px solid var(--blue-deep);
   padding-left: 8px;
   margin: 0 0 9px;
 }
-.post-source:hover { color: var(--amber); }
+.post-source:hover { color: var(--blue); }
 
 .post-foot {
   display: flex;
@@ -313,7 +329,7 @@ a.post-name:hover { color: var(--amber); }
   font-size: inherit;
   color: var(--dim);
 }
-.post-foot button:hover { color: var(--amber); }
+.post-foot button:hover { color: var(--blue); }
 
 .likers {
   display: flex;
@@ -344,7 +360,7 @@ a.post-name:hover { color: var(--amber); }
   width: 26px;
   border-radius: 3px;
   /* The ring is the card ground, which is what reads as separation between faces. */
-  box-shadow: 0 0 0 2px var(--ground);
+  box-shadow: 0 0 0 2px var(--panel);
   transition: transform 0.12s ease;
 }
 
@@ -363,7 +379,7 @@ a.post-name:hover { color: var(--amber); }
   color: var(--dim);
   text-align: left;
 }
-.liker-names:hover, .liker-names:focus-visible { color: var(--amber); }
+.liker-names:hover, .liker-names:focus-visible { color: var(--blue); }
 
 /* ------------------------------------------------------------------- modal */
 
@@ -376,7 +392,7 @@ a.post-name:hover { color: var(--amber); }
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   padding: 24px;
-  background: rgba(10, 13, 18, 0.72);
+  background: rgba(23, 38, 59, 0.42);
 }
 
 .modal {
@@ -385,10 +401,11 @@ a.post-name:hover { color: var(--amber); }
   max-height: min(560px, 100%);
   display: flex;
   flex-direction: column;
-  background: var(--ground);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 16px;
+  box-shadow: 0 12px 40px rgba(23, 38, 59, 0.12);
 }
 
 .modal-head {
@@ -412,7 +429,7 @@ a.post-name:hover { color: var(--amber); }
   line-height: 1;
   color: var(--dim);
 }
-.modal-head button:hover { color: var(--amber); }
+.modal-head button:hover { color: var(--blue); }
 
 /* min-height:0 or the flex item refuses to shrink under its content and the panel grows
    past max-height instead of the list scrolling. */
@@ -435,7 +452,7 @@ a.post-name:hover { color: var(--amber); }
   padding: 7px 8px;
   border-radius: 4px;
 }
-.liker-row:hover, .liker-row:focus-visible { background: var(--panel); }
+.liker-row:hover, .liker-row:focus-visible { background: var(--soft-blue); }
 
 .liker-row-id {
   display: flex;
@@ -474,8 +491,9 @@ a.post-name:hover { color: var(--amber); }
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  font-family: var(--font-heading);
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: -0.03em;
   margin: 0 0 2px;
 }
@@ -485,8 +503,9 @@ a.post-name:hover { color: var(--amber); }
   font-size: 9.5px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--amber);
-  border: 1px solid var(--amber-dim);
+  color: var(--ink);
+  background: var(--peach);
+  border: 1px solid #bc6f51;
   border-radius: 2px;
   padding: 2px 6px;
 }
@@ -498,7 +517,7 @@ a.post-name:hover { color: var(--amber); }
   margin: 0;
 }
 
-/* Their own one-liner, in the serif — it is something the character says. */
+/* The character's own one-liner uses the same reading face as their posts. */
 .profile-status {
   font-family: var(--font-voice);
   font-size: 16px;
@@ -539,7 +558,7 @@ a.post-name:hover { color: var(--amber); }
    stretched to the height of the bio beside it, the portrait floated to the middle of the
    card. Sizing the button to the portrait leaves nothing to centre within. */
 .avatar-zoom { all: unset; cursor: zoom-in; display: block; align-self: start; }
-.avatar-zoom:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.avatar-zoom:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 .lightbox {
   position: fixed;
@@ -549,7 +568,7 @@ a.post-name:hover { color: var(--amber); }
   place-items: center;
   padding: 24px;
   cursor: zoom-out;
-  background: rgba(10, 13, 18, 0.88);
+  background: rgba(23, 38, 59, 0.88);
   animation: fade 0.15s ease both;
 }
 
@@ -575,8 +594,8 @@ a.post-name:hover { color: var(--amber); }
   padding: 16px 18px;
   border-bottom: 1px solid var(--line);
 }
-.resident:hover { background: #171d25; }
-.resident:hover .resident-name { color: var(--amber); }
+.resident:hover { background: var(--soft-blue); }
+.resident:hover .resident-name { color: var(--blue); }
 
 .resident-id { min-width: 0; }
 
@@ -634,7 +653,7 @@ a.post-name:hover { color: var(--amber); }
 .tabs button:hover, .tabs a:hover { color: var(--ink); }
 .tabs button[data-on="true"], .tabs a[data-on="true"] {
   color: var(--ink);
-  border-bottom-color: var(--amber);
+  border-bottom-color: var(--blue);
 }
 .tabs button b { font-weight: 500; opacity: 0.65; }
 
@@ -667,8 +686,8 @@ a.pair {
   padding: 4px 8px 5px;
   border-radius: 4px;
 }
-a.pair:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
-a.pair:hover .pair-names { color: var(--amber); }
+a.pair:hover { background: var(--soft-blue); }
+a.pair:hover .pair-names { color: var(--blue); }
 
 .pair-names {
   display: flex;
@@ -686,8 +705,8 @@ a.pair:hover .pair-names { color: var(--amber); }
   overflow: hidden;
 }
 .pair-fill { height: 100%; transition: width 0.6s ease; }
-.pair-fill[data-mood="hostile"] { background: var(--rose); }
-.pair-fill[data-mood="warm"] { background: var(--amber); }
+.pair-fill[data-mood="hostile"] { background: var(--error); }
+.pair-fill[data-mood="warm"] { background: var(--warm); }
 .pair-fill[data-mood="neutral"] { background: var(--dim); }
 
 /* ------------------------------------------------------------------ states */
@@ -696,16 +715,16 @@ a.pair:hover .pair-names { color: var(--amber); }
   padding: 60px 26px;
   text-align: center;
 }
-.empty h2 { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
+.empty h2 { font-family: var(--font-heading); font-size: 15px; font-weight: 400; margin: 0 0 8px; }
 .empty p { font-size: 13.5px; color: var(--dim); margin: 0 auto; max-width: 320px; line-height: 1.5; }
 .empty code {
-  font-family: var(--font-data);
+  font-family: ui-monospace, monospace;
   font-size: 12px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 3px;
   padding: 1px 5px;
-  color: var(--amber);
+  color: var(--blue);
 }
 
 /* ------------------------------------------------------------------- login */
@@ -718,44 +737,46 @@ a.pair:hover .pair-names { color: var(--amber); }
   padding: 24px;
 }
 .gate-card { width: 100%; max-width: 340px; }
-.gate-card h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 6px; }
+.gate-card h1 { font-family: var(--font-heading); font-size: 22px; font-weight: 400; letter-spacing: -0.03em; margin: 0 0 6px; }
 .gate-card p { font-size: 13.5px; color: var(--dim); line-height: 1.5; margin: 0 0 22px; }
 
 .field {
   width: 100%;
   background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 4px;
+  border: 1px solid var(--control-line);
+  border-radius: 5px;
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 14px;
   padding: 11px 12px;
   margin-bottom: 10px;
 }
-.field:focus { border-color: var(--amber); outline: none; }
+.field::placeholder { color: var(--dim); opacity: 1; }
+.field:focus { border-color: var(--blue); outline: 3px solid var(--blue); outline-offset: 3px; }
 
 .btn {
   width: 100%;
-  background: var(--amber);
-  color: var(--ground);
+  background: var(--blue);
+  color: var(--white);
   border: 0;
-  border-radius: 4px;
+  border-radius: 5px;
+  box-shadow: 3px 3px 0 var(--button-shadow);
   font-family: var(--font-ui);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 11px;
   cursor: pointer;
 }
-.btn:hover { filter: brightness(1.08); }
-.btn[disabled] { opacity: 0.5; cursor: default; }
+.btn:hover:not(:disabled) { background: var(--blue-deep); }
+.btn[disabled] { background: var(--soft-blue); color: var(--dim); box-shadow: none; cursor: default; }
 
-.err { color: var(--rose); font-size: 12.5px; margin: 10px 0 0; }
+.err, .gate-card .err { color: var(--error); font-size: 12.5px; margin: 10px 0 0; }
 
 /* ------------------------------------------------------------------- admin */
 
 .admin { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
-.admin h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 24px; }
-.admin h2 { font-size: 13px; font-weight: 700; margin: 32px 0 12px; }
+.admin h1 { font-family: var(--font-heading); font-size: 22px; font-weight: 400; letter-spacing: -0.03em; margin: 0 0 24px; }
+.admin h2 { font-family: var(--font-heading); font-size: 13px; font-weight: 400; margin: 32px 0 12px; }
 
 .statgrid {
   display: grid;
@@ -791,8 +812,8 @@ a.pair:hover .pair-names { color: var(--amber); }
 .crow-name { font-size: 14px; font-weight: 600; }
 .crow-handle { font-family: var(--font-data); font-size: 11px; color: var(--dim); }
 .crow-input {
-  background: var(--panel-hi);
-  border: 1px solid var(--line);
+  background: var(--panel);
+  border: 1px solid var(--control-line);
   border-radius: 3px;
   color: var(--ink);
   font-family: var(--font-data);
@@ -801,6 +822,7 @@ a.pair:hover .pair-names { color: var(--amber); }
   width: 100%;
 }
 .crow-select { composes: crow-input; }
+.crow-input:focus { border-color: var(--blue); }
 
 /* -------------------------------------------------------------- responsive */
 
@@ -846,7 +868,7 @@ a.pair:hover .pair-names { color: var(--amber); }
     padding: 0;
   }
   /* Read as tabs once they sit in a row, so the current one is marked the way tabs are. */
-  .navlink[data-on="true"] { border-bottom-color: var(--amber); }
+  .navlink[data-on="true"] { border-bottom-color: var(--blue); }
   .worldstat { display: none; }
 
   /* The heat board is the one thing here no real feed can show, and hiding it below 1100px
@@ -908,4 +930,10 @@ a.pair:hover .pair-names { color: var(--amber); }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+}
+
+/* Keep keyboard focus visible after the compact controls' `all: unset` resets. */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
 }
