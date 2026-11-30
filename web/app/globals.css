@@ -1,5 +1,5 @@
-/* The personal homepage theme, applied to the existing feed interface.
-   Paper and white surfaces, blue actions, serif headings, and system sans text. */
+/* Shared with the personal homepage: unchanged light colors and neutral
+   charcoal surfaces in the system dark theme. Blue is reserved for accents. */
 
 :root {
   color-scheme: light;
@@ -21,6 +21,14 @@
   --error: #a13e30;
   --warm: #436453;
   --avatar-ink: #0b1320;
+  --panel-soft: #fff;
+  --hover: #e7edff;
+  --action-ink: #fff;
+  --action-hover: #1735a4;
+  --chip-line: #bc6f51;
+  --modal-veil: rgba(23, 38, 59, 0.42);
+  --modal-shadow: rgba(23, 38, 59, 0.12);
+  --lightbox-veil: rgba(23, 38, 59, 0.88);
   /* Existing components use this token in inline styles. */
   --amber: var(--blue);
 
@@ -32,6 +40,37 @@
   --font-heading: Georgia, "Times New Roman", serif;
   --font-voice: var(--font-ui);
   --font-data: var(--font-ui);
+}
+
+/* No script or stored preference is needed. The light declarations above are
+   also the fallback for browsers without native light-dark() support. */
+@supports (color: light-dark(white, black)) {
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#f8f9fc, #0a0a0a);
+    --white: light-dark(#fff, #151515);
+    --panel-hi: light-dark(#e7edff, #202020);
+    --panel-soft: light-dark(#fff, #1c1c1c);
+    --line: light-dark(#d8dde7, #363636);
+    --ink: light-dark(#17263b, #ededed);
+    --dim: light-dark(#576374, #bdbdbd);
+    --blue: light-dark(#264de2, #9fb5ff);
+    --blue-deep: light-dark(#1735a4, #b4c5ff);
+    --soft-blue: light-dark(#e7edff, #202020);
+    --hover: light-dark(#e7edff, #2a2a2a);
+    --peach: light-dark(#ffd9c8, #432d25);
+    --mint: light-dark(#d7ede0, #193b31);
+    --control-line: light-dark(#8995a8, #888888);
+    --button-shadow: light-dark(#b4c1ff, #363636);
+    --action-ink: light-dark(#fff, #0a0a0a);
+    --action-hover: light-dark(#1735a4, #bfd0ff);
+    --error: light-dark(#a13e30, #ffb49e);
+    --warm: light-dark(#436453, #8ed6a7);
+    --chip-line: light-dark(#bc6f51, #b2846d);
+    --modal-veil: light-dark(rgba(23, 38, 59, 0.42), rgba(0, 0, 0, 0.68));
+    --modal-shadow: light-dark(rgba(23, 38, 59, 0.12), rgba(0, 0, 0, 0.45));
+    --lightbox-veil: light-dark(rgba(23, 38, 59, 0.88), rgba(0, 0, 0, 0.92));
+  }
 }
 
 * { box-sizing: border-box; }
@@ -224,7 +263,7 @@ a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--blue); }
   animation: rise 0.4s ease both;
 }
 .post[data-linked="true"] { cursor: pointer; }
-.post[data-linked="true"]:hover { background: var(--soft-blue); }
+.post[data-linked="true"]:hover { background: var(--hover); }
 
 /* Replies sit under the root with a rule connecting them to it. */
 .post[data-reply="true"] {
@@ -392,7 +431,7 @@ a.post-name:hover { color: var(--blue); }
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   padding: 24px;
-  background: rgba(23, 38, 59, 0.42);
+  background: var(--modal-veil);
 }
 
 .modal {
@@ -401,11 +440,11 @@ a.post-name:hover { color: var(--blue); }
   max-height: min(560px, 100%);
   display: flex;
   flex-direction: column;
-  background: var(--panel);
+  background: var(--panel-soft);
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 16px;
-  box-shadow: 0 12px 40px rgba(23, 38, 59, 0.12);
+  box-shadow: 0 12px 40px var(--modal-shadow);
 }
 
 .modal-head {
@@ -452,7 +491,7 @@ a.post-name:hover { color: var(--blue); }
   padding: 7px 8px;
   border-radius: 4px;
 }
-.liker-row:hover, .liker-row:focus-visible { background: var(--soft-blue); }
+.liker-row:hover, .liker-row:focus-visible { background: var(--hover); }
 
 .liker-row-id {
   display: flex;
@@ -505,7 +544,7 @@ a.post-name:hover { color: var(--blue); }
   letter-spacing: 0.12em;
   color: var(--ink);
   background: var(--peach);
-  border: 1px solid #bc6f51;
+  border: 1px solid var(--chip-line);
   border-radius: 2px;
   padding: 2px 6px;
 }
@@ -568,7 +607,7 @@ a.post-name:hover { color: var(--blue); }
   place-items: center;
   padding: 24px;
   cursor: zoom-out;
-  background: rgba(23, 38, 59, 0.88);
+  background: var(--lightbox-veil);
   animation: fade 0.15s ease both;
 }
 
@@ -594,7 +633,7 @@ a.post-name:hover { color: var(--blue); }
   padding: 16px 18px;
   border-bottom: 1px solid var(--line);
 }
-.resident:hover { background: var(--soft-blue); }
+.resident:hover { background: var(--hover); }
 .resident:hover .resident-name { color: var(--blue); }
 
 .resident-id { min-width: 0; }
@@ -686,7 +725,7 @@ a.pair {
   padding: 4px 8px 5px;
   border-radius: 4px;
 }
-a.pair:hover { background: var(--soft-blue); }
+a.pair:hover { background: var(--hover); }
 a.pair:hover .pair-names { color: var(--blue); }
 
 .pair-names {
@@ -757,7 +796,7 @@ a.pair:hover .pair-names { color: var(--blue); }
 .btn {
   width: 100%;
   background: var(--blue);
-  color: var(--white);
+  color: var(--action-ink);
   border: 0;
   border-radius: 5px;
   box-shadow: 3px 3px 0 var(--button-shadow);
@@ -767,7 +806,7 @@ a.pair:hover .pair-names { color: var(--blue); }
   padding: 11px;
   cursor: pointer;
 }
-.btn:hover:not(:disabled) { background: var(--blue-deep); }
+.btn:hover:not(:disabled) { background: var(--action-hover); }
 .btn[disabled] { background: var(--soft-blue); color: var(--dim); box-shadow: none; cursor: default; }
 
 .err, .gate-card .err { color: var(--error); font-size: 12.5px; margin: 10px 0 0; }
@@ -937,3 +976,7 @@ a.pair:hover .pair-names { color: var(--blue); }
   outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
+
+/* Keep the focus indicator inside the scrollable liker list. */
+.liker-row:focus-visible { outline-offset: -3px; }
+.field option, .crow-input option { color: var(--ink); background: var(--panel); }
