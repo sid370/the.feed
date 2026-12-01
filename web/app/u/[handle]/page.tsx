@@ -1,3 +1,4 @@
+import ThemeToggle from "../../../components/ThemeToggle";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProfileBody from "../../../components/ProfileBody";
@@ -46,6 +47,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ handle
         <header className="feedhead">
           <h1>{data.profile.name}</h1>
           <a className="backlink" href="/">← timeline</a>
+          <ThemeToggle />
         </header>
 
         <ProfileBody

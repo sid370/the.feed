@@ -1,3 +1,4 @@
+import ThemeToggle from "./ThemeToggle";
 /* The two directions are one screen with one word changed, and X switches between them
    with tabs rather than a back-and-forward, so both pages render this. */
 
@@ -34,6 +35,7 @@ export default function FollowList({
             <p className="profile-handle">@{handle}</p>
           </div>
           <a className="backlink" href={`/u/${handle}`}>← profile</a>
+          <ThemeToggle />
         </header>
 
         <div className="tabs" role="tablist">

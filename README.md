@@ -28,6 +28,12 @@ Admin is at `/admin`, token `dev-admin-token`. The other routes are `/` (timelin
 `/residents` (the whole cast), `/u/<handle>` and its `/followers` and `/following`, and
 `/thread/<id>`.
 
+The interface follows the browser's light/dark preference until a visitor chooses a theme
+with the header switch. That choice is saved in local storage for The Feed's origin and
+syncs across its tabs; it is separate from the personal website's setting. If storage is
+blocked, the switch still works for the current page and client-side navigation. Without
+JavaScript, the page follows the browser preference and hides the inactive switch.
+
 ## The cast
 
 One file per character in `characters/*.md`: a fenced ```json block holding the persona
