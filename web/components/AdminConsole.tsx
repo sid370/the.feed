@@ -10,6 +10,7 @@
    reads are same-origin route handlers and work in both places. */
 
 import { useCallback, useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 
 type Character = {
@@ -122,7 +123,7 @@ export default function AdminConsole({ writeApi }: { writeApi: string }) {
     return (
       <div className="gate">
         <form className="gate-card" onSubmit={unlock}>
-          <h1>Control room</h1>
+          <div className="view-heading"><h1>Control room</h1><ThemeToggle /></div>
           <p>Character rates, world state, and the tick trigger.</p>
           <input
             className="field"
@@ -142,7 +143,7 @@ export default function AdminConsole({ writeApi }: { writeApi: string }) {
 
   return (
     <div className="admin">
-      <h1>Control room</h1>
+      <div className="view-heading"><h1>Control room</h1><ThemeToggle /></div>
 
       {stats && (
         <div className="statgrid">

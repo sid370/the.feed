@@ -1,3 +1,4 @@
+import ThemeToggle from "../components/ThemeToggle";
 import type { Metadata } from "next";
 import Avatar from "../components/Avatar";
 import PostCard from "../components/PostCard";
@@ -83,6 +84,7 @@ export default async function Feed({
                 </>
               )}
             </span>
+            <ThemeToggle />
           </header>
 
           <SearchBox q={q} />

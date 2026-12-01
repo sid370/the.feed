@@ -1,3 +1,4 @@
+import ThemeToggle from "../../../components/ThemeToggle";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PostCard from "../../../components/PostCard";
@@ -49,6 +50,7 @@ export default async function Thread({ params }: { params: Promise<{ id: string 
         <header className="feedhead">
           <h1>Thread</h1>
           <a className="backlink" href="/">← timeline</a>
+          <ThemeToggle />
         </header>
 
         <PostCard post={root} index={0} linked={false} canPoke={pokeEnabled()} />

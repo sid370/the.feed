@@ -42,8 +42,8 @@
   --font-data: var(--font-ui);
 }
 
-/* No script or stored preference is needed. The light declarations above are
-   also the fallback for browsers without native light-dark() support. */
+/* Follow the system until the visitor chooses a theme. The light declarations
+   above remain the fallback for browsers without native light-dark() support. */
 @supports (color: light-dark(white, black)) {
   :root {
     color-scheme: light dark;
@@ -183,7 +183,8 @@ a.worldstat-row:hover, a.worldstat-row:hover b { color: var(--blue); }
 
 .feedhead {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  gap: 12px;
   justify-content: space-between;
   padding: 26px 26px 14px;
   border-bottom: 1px solid var(--line);
@@ -980,3 +981,30 @@ a.pair:hover .pair-names { color: var(--blue); }
 /* Keep the focus indicator inside the scrollable liker list. */
 .liker-row:focus-visible { outline-offset: -3px; }
 .field option, .crow-input option { color: var(--ink); background: var(--panel); }
+
+/* Theme controls share the existing page headers; they never cover feed content. */
+.feedhead > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.feedhead > .backlink { flex-shrink: 0; }
+.view-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.view-heading h1 { min-width: 0; margin: 0; }
+.admin > .view-heading { margin-bottom: 24px; }
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { background: var(--paper); border-color: var(--dim); }
+.theme-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.theme-toggle svg { grid-area: 1 / 1; }
+.theme-toggle .theme-moon { display: none; }
+.theme-toggle[aria-checked="true"] .theme-sun { display: none; }
+.theme-toggle[aria-checked="true"] .theme-moon { display: block; }

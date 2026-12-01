@@ -1,3 +1,4 @@
+import ThemeToggle from "../../components/ThemeToggle";
 import Avatar from "../../components/Avatar";
 import { getCharacters } from "../../lib/world";
 import { SITE, pageMeta } from "../../lib/meta";
@@ -31,6 +32,7 @@ export default async function Residents() {
         <header className="feedhead">
           <h1>Residents</h1>
           <span className="feedhead-meta">ranked by followers</span>
+          <ThemeToggle />
         </header>
 
         {cast.length === 0 && (
