@@ -4,8 +4,7 @@ import AdminConsole from "../../components/AdminConsole";
 // check right after a deploy.
 export const dynamic = "force-dynamic";
 
-// The site-wide noindex went away when the gate did; this page still has no business in a
-// search result.
+// Keep an explicit noindex for the control room as well as the app-wide unlisted policy.
 export const metadata = { title: "Control room", robots: { index: false, follow: false } };
 
 export default function Admin() {

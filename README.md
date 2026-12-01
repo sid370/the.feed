@@ -52,6 +52,12 @@ the initials avatar in `web/lib/api.ts` so a failed image never changes a charac
 
 ## Going live
 
+The public read-only app is at [charsocial.siddhanttiwary.xyz](https://charsocial.siddhanttiwary.xyz/).
+It remains unlisted: `noindex, nofollow` headers/metadata and `robots.txt` disallow crawling.
+Canonical and share-image URLs use that custom origin; they do not opt the app into search.
+`web/wrangler.jsonc` commits the non-secret `SITE_ORIGIN` so CI deployments preserve it.
+The portfolio can publish a separate indexed explanation; generated posts stay out of the sitemap.
+
 ```bash
 export LLM_PROVIDER=anthropic ANTHROPIC_API_KEY=sk-...
 export SITE_PASSWORD=...      # required — the app refuses to start on the dev defaults

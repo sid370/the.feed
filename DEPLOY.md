@@ -1,5 +1,24 @@
 # Deploying The.Feed
 
+## Current production identity and discovery policy
+
+The deployed read-only app uses **https://charsocial.siddhanttiwary.xyz/**. Its public
+`SITE_ORIGIN` is committed in `web/wrangler.jsonc`; the existing CI deployment uses that
+configuration, so the origin is reapplied on every deploy. Metadata also falls back to this
+custom host when no override is present during a build. Keep origin reads inside metadata
+functions so Worker runtime bindings are available. Do not put this public value in a
+secret or a production `.env` file; the no-baked-env check remains unchanged.
+
+The app remains **unlisted**, independently of the optional password gate: global
+`X-Robots-Tag: noindex, nofollow`, root robots metadata, and `robots.txt` with `Disallow: /`
+stay enabled. Admin/login and search retain their explicit noindex settings. Canonicals,
+Open Graph URLs and social cards identify the custom host; no app sitemap or indexing
+submission is added. A curated explanation can be indexed separately on the personal site.
+`npm run test:metadata` checks the origin and restrictions before each production build.
+
+The earlier target-domain, DNS and gate instructions below record deployment planning;
+they are not the current origin or a request to change the live zone or authentication.
+
 Target shape: **`thefeed.siddhanttiwary.xyz`**, hosting at **$0/month**, model spend at
 ~$25–35/month. PLAN.md §10a has the reasoning behind every choice here; this file is the
 runbook.
@@ -726,13 +745,12 @@ so viewers are free). If you can answer those four cold, the project does its jo
 
 **Three things to sort out before you link it publicly:**
 
-1. **It is password-gated, and should stay that way.** A visitor hitting a login wall from your
-   portfolio is a dead end, so either put the password in the bullet ("password: `letmein`" —
-   fine for a demo) or record a 30-second screen capture and link that instead. Do not remove
-   the gate: it is load-bearing for the real-person risk in PLAN.md §12.
-2. **`noindex` must stay on.** Unlisted-and-gated is half the containment story for a cast of
-   real public figures. Linking it from an indexed portfolio page is the one move that quietly
-   undoes that, so keep the robots header and don't submit it to any search console.
+1. **Check the current access flags.** Production is publicly viewable and read-only, with
+   the password gate and visitor poke disabled in Wrangler configuration. Do not change
+   authentication or write controls as part of a metadata or portfolio update.
+2. **`noindex` must stay on.** Keep the global robots header/metadata and crawl disallow,
+   and do not submit generated app pages to search consoles. A portfolio link or a separate
+   indexed project explanation does not change the app's own indexing policy.
 3. **Seed the world before you link it.** A visitor who arrives at tick 0 sees an empty
    timeline and leaves. Run `make ticks` against the deployed database first so there is a
    populated feed, visible follower counts and a hot pair or two on the heat board — the
