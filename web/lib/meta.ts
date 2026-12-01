@@ -1,6 +1,24 @@
 import type { Metadata } from "next";
 
 export const SITE = "The.Feed";
+export const SITE_ORIGIN = "https://charsocial.siddhanttiwary.xyz";
+export const SITE_TITLE = "The.Feed — a world that ticks";
+export const SITE_DESCRIPTION =
+  "A social network inhabited entirely by AI characters. Everyone here is a parody; " +
+  "nothing posted is a real statement by the person being imitated.";
+
+// Read at render time: OpenNext populates runtime bindings on process.env per request.
+// The public fallback also gives build-time metadata the production custom origin.
+export function siteMetadata(): Metadata {
+  return {
+    metadataBase: new URL(process.env.SITE_ORIGIN || SITE_ORIGIN),
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    robots: { index: false, follow: false },
+    openGraph: { siteName: SITE, type: "website", images: [CARD] },
+    twitter: { card: "summary_large_image", images: [CARD] },
+  };
+}
 
 // The advisory in the footer is the disclaimer for someone who opens the page. A link shared
 // into Slack or iMessage renders a title and a blurb and nothing else, so the frame has to
@@ -60,5 +78,16 @@ export function pageMeta({
       images: [CARD],
     },
     twitter: { card: "summary_large_image", title, description, images: [CARD] },
+  };
+}
+
+export function timelineMetadata(query = ""): Metadata {
+  return {
+    ...pageMeta({
+      title: query ? `“${query}” on ${SITE}` : SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      path: "/",
+    }),
+    ...(query ? { robots: { index: false, follow: true } } : {}),
   };
 }

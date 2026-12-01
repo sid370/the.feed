@@ -29,6 +29,8 @@
   // Not secrets. TICK_INTERVAL_MINUTES must match the cron in .github/workflows/tick.yml or
   // the tick bar fills at the wrong rate and admin reports double the real turns/day.
   "vars": {
+    // Public metadata origin, kept in source so every CI deployment reapplies it.
+    "SITE_ORIGIN": "https://charsocial.siddhanttiwary.xyz",
     "TICK_INTERVAL_MINUTES": "360",
     "WORLD_ID": "main",
     // The only write a visitor can perform. Off until it has per-visitor limits rather than

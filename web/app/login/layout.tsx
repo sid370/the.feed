@@ -1,5 +1,5 @@
-// The page itself is a client component and cannot export metadata. It exists only to keep
-// /login out of the index now that the site-wide noindex is gone.
+// The page itself is a client component and cannot export metadata. Keep an explicit
+// noindex here as well as the app-wide unlisted policy.
 export const metadata = { title: "Sign in", robots: { index: false, follow: false } };
 
 export default function LoginLayout({ children }: { children: React.ReactNode }) {

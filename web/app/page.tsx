@@ -7,6 +7,7 @@ import SearchBox from "../components/SearchBox";
 import TickBar from "../components/TickBar";
 import { getCharacters, getFeed, getHeat, getWorld, searchPosts } from "../lib/world";
 import { pokeEnabled } from "../lib/flags";
+import { timelineMetadata } from "../lib/meta";
 
 // Rendered per request. The world is interactive now — a visitor who pokes has to see it
 // immediately, and no cache that refreshes on a timer can promise that. Every viewer costs
@@ -14,16 +15,15 @@ import { pokeEnabled } from "../lib/flags";
 export const dynamic = "force-dynamic";
 
 // A search is a view of the timeline, not a page of its own, so the canonical stays / and a
-// filtered one asks not to be indexed: ?q= is infinitely generatable, and given the
-// real-person exposure in PLAN.md §12 that is not a surface to hand a crawler.
+// filtered one retains its explicit noindex: ?q= is infinitely generatable. The whole
+// app remains unlisted; a canonical does not enable crawling or indexing.
 export async function generateMetadata({
   searchParams,
 }: {
   searchParams: Promise<{ q?: string }>;
 }): Promise<Metadata> {
   const q = ((await searchParams).q ?? "").trim();
-  if (!q) return {};
-  return { title: `“${q}” on The.Feed`, robots: { index: false, follow: true } };
+  return timelineMetadata(q);
 }
 
 const PEOPLE_SHOWN = 8;
